@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About 1School | YOUreka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+
+    #menuIcon{
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }  
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm fixed top-0 w-full z-30">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <span class="text-2xl text-[var(--brand-primary)]"> <img src="./images/photo_2025-10-26_16-16-28-removebg-preview.png" alt="" class="w-11 h-10"> </span>
+        <span class="font-bold text-4xl text-decoration- underline" style="color: #0057b8;">1School</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-8 font-semibold text-gray-700">
+        <a href="index.html" class="hover:text-blue-700">Home</a>
+        <a href="SERVICES.html" class="hover:text-blue-700">Services</a>
+        <a href="ABOUT.html" class="hover:text-blue-700 border-b-2 border-blue-700 pb-1">About Us</a>
+        <a href="BLOG.html" class="hover:text-blue-700">Blogs</a>
+      </nav>
+
+      <!-- Buttons -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="LOGIN.html" class="px-4 py-1 border border-blue-700 text-blue-700 rounded hover:bg-blue-700 hover:text-white transition">Log in</a>
+        <a href="SIGNUP.html" class="px-5 py-1.5 bg-blue-700 text-white rounded hover:bg-blue-800 transition">Sign up</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuToggle" class="md:hidden text-blue-700 text-2xl focus:outline-none">
+        <i id="menuIcon" class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden bg-white border-t border-gray-200 md:hidden transition-all duration-300">
+      <div class="flex flex-col px-6 py-4 space-y-4 font-semibold text-gray-700">
+        <a href="index.html" class="hover:text-blue-700">Home</a>
+        <a href="SERVICES.html" class="hover:text-blue-700">Services</a>
+        <a href="ABOUT.html" class="hover:text-blue-700">About Us</a>
+        <a href="BLOG.html" class="hover:text-blue-700">Blogs</a>
+        <a href="LOGIN.html" class="border border-blue-700 text-blue-700 rounded px-4 py-2 text-center hover:bg-blue-700 hover:text-white transition">Log in</a>
+        <a href="SIGNUP.html" class="bg-blue-700 text-white rounded px-4 py-2 text-center hover:bg-blue-800 transition">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+   <!-- HERO SECTION -->
+    <section id="hero" class="relative flex items-center justify-center text-white h-screen" style="height: 80vh;">
+      <div class="absolute inset-0">
+    <img src="./images/e572ba7ed4cabc85dcbe95ad766c78702e4ab893.jpg" 
+         alt="Hero background" 
+         class="w-full h-full object-cover">
+    <!-- Strong Black Gradient Overlay (Left to Right) -->
+    <!-- <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/20"></div> -->
+  </div>
+
+      <div class="relative z-10 max-w-4xl text-center px-6 animate-fadeUp">
+        <p class="text-sm uppercase tracking-widest mb-6 bg-blue-500/20 px-3 py-1 inline-block rounded-full">
+      Transforming African Education
+        </p>
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6">
+          About 1School
+        </h1>
+        <p class="text-lg md:text-xl mb-8 text-gray-200 max-w-3xl mx-auto">
+          We’re not just building an education platform — we’re orchestrating a digital renaissance
+      that transforms how Africa learns, teaches, and thrives in the 21st century.
+        </p>
+      </div>
+    </section>
+
+  <!-- Genesis Section -->
+  <section class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12">
+    <div>
+      <h2 class="text-sm font-bold uppercase text-blue-700 mb-2">The Genesis of Transformation</h2>
+      <h3 class="text-3xl font-bold mb-4">Born from Necessity, Built for Possibility</h3>
+      <p class="text-gray-700 mb-4 leading-relaxed">
+        In the bustling innovation labs of YOUreka Technologies, a profound realization sparked a revolution:
+        millions of African children were invisible to the very education systems meant to serve them.
+      </p>
+      <p class="text-gray-700 mb-4 leading-relaxed">
+        Traditional education infrastructure was fragmented, inefficient, and left entire communities digitally stranded.
+        While Silicon Valley built apps for the connected world, we asked a different question:
+        <strong>what if technology could thrive where connectivity barely exists?</strong>
+      </p>
+      <p class="italic text-gray-600 border-l-4 border-blue-600 pl-4">
+        "Every child deserves to be seen, supported, and successful — regardless of their village,
+        their phone, or their family's financial situation."
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      <div class="bg-blue-50 p-6 rounded-lg shadow-md border-l-4 border-blue-700">
+        <h4 class="text-blue-700 font-bold text-lg">Every Child Visible</h4>
+        <p class="text-gray-800 font-semibold">50,000+ Students Connected</p>
+      </div>
+      <div class="bg-blue-50 p-6 rounded-lg shadow-md border-l-4 border-blue-700">
+        <h4 class="text-blue-700 font-bold text-lg">Every School Intelligent</h4>
+        <p class="text-gray-800 font-semibold">1,200+ Schools Transformed</p>
+      </div>
+      <div class="bg-blue-50 p-6 rounded-lg shadow-md border-l-4 border-blue-700">
+        <h4 class="text-blue-700 font-bold text-lg">Every Future Possible</h4>
+        <p class="text-gray-800 font-semibold">25 States Reached</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Revolution in Numbers -->
+  <section class="bg-gray-50 py-16 border-t">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-2xl font-bold mb-10 text-gray-900">The Revolution in Numbers</h2>
+      <div class="bg-white rounded-lg shadow-md p-8 grid md:grid-cols-3 gap-8 border">
+        <div class="flex flex-col items-center">
+          <span class="text-green-600 text-4xl font-extrabold counter" data-target="10000">0</span>
+          <p class="text-gray-600 font-medium mt-1">Schools Registered</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="text-yellow-500 text-4xl font-extrabold counter" data-target="100000">0</span>
+          <p class="text-gray-600 font-medium mt-1">Students Active</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="text-red-500 text-4xl font-extrabold counter" data-target="5098">0</span>
+          <p class="text-gray-600 font-medium mt-1">Staff & Alumni</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-12 mt-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+
+      <!-- Brand / About -->
+      <div class="text-center md:text-left">
+        <a href="#" class="flex items-center gap-2">
+        <span class="text-2xl text-[var(--brand-primary)]"> <img src="./images/photo_2025-10-26_16-16-28-removebg-preview.png" alt="" class="w-9 h-8 invert brightness-0 "> </span>
+        <span class="font-bold text-3xl text-decoration- underline text-white-600 ">1School</span>
+      </a>
+        <p class="mt-2 text-sm leading-relaxed">
+          YOUreka's flagship education transformation programme —
+          digitally re-engineering how schools are managed, governed, financed, and transformed.
+          Built for Africa. Designed for scale.
+        </p>
+        <p class="italic mt-3 text-sm">"Smart is the New Common Sense!"</p>
+      </div>
+
+      <!-- Explore -->
+      <div class="text-center md:text-left">
+        <h4 class="font-semibold mb-3 text-lg border-b border-white/30 inline-block pb-1">Explore</h4>
+        <ul class="space-y-2 text-sm mt-2">
+          <li><a href="index.html" class="hover:underline hover:text-blue-200 transition">Home</a></li>
+          <li><a href="about.html" class="hover:underline hover:text-blue-200 transition">About Us</a></li>
+          <li><a href="services.html" class="hover:underline hover:text-blue-200 transition">Services</a></li>
+          <li><a href="blogs.html" class="hover:underline hover:text-blue-200 transition">Blogs</a></li>
+        </ul>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="text-center md:text-left">
+        <h4 class="font-semibold mb-3 text-lg border-b border-white/30 inline-block pb-1">Useful Links</h4>
+        <ul class="space-y-2 text-sm mt-2">
+          <li><a href="privacy.html" class="hover:underline hover:text-blue-200 transition">Privacy Policy</a></li>
+          <li><a href="terms.html" class="hover:underline hover:text-blue-200 transition">Terms of Use</a></li>
+          <li><a href="refund.html" class="hover:underline hover:text-blue-200 transition">Refund Policy</a></li>
+          <li><a href="faq.html" class="hover:underline hover:text-blue-200 transition">Help / FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="text-center md:text-left">
+        <h4 class="font-semibold mb-3 text-lg border-b border-white/30 inline-block pb-1">Contact</h4>
+        <ul class="space-y-2 text-sm mt-2">
+          <li><i class="fa-solid fa-location-dot mr-2"></i> Calabar / Abuja</li>
+          <li><i class="fa-solid fa-phone mr-2"></i> 0802-345-9800</li>
+          <li><i class="fa-solid fa-envelope mr-2"></i> YOUreka@mail.com</li>
+        </ul>
+        <div class="flex justify-center md:justify-start gap-4 mt-4 text-lg">
+          <a href="#" class="hover:text-blue-300"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-blue-300"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="hover:text-blue-300"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="hover:text-blue-300"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="border-t border-white/20 mt-10 pt-4 text-center text-xs text-white/70">
+    © 2025 YOUreka Technology. All rights reserved.
+  </div>
+</footer>
+
+
+  <script>
+    // Counter animation
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const speed = 100;
+        const increment = target / speed;
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCount, 30);
+        } else {
+          counter.innerText = target.toLocaleString() + '+';
+        }
+      };
+      updateCount();
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+       if (menuIcon.classList.contains('fa-bars')){
+        menuIcon.classList.remove('fa-bars');
+        menuIcon.classList.add('fa-xmark');
+       }
+       else{
+        menuIcon.classList.remove('fa-xmark')
+        menuIcon.classList.add('fa-bars');
+       }
+    });
+  </script>
+</body>
+</html>
+
+
+
+

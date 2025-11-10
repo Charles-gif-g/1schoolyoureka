@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1School | Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      opacity: 0;
+      animation: fadeIn 1.2s ease forwards;
+      background-color: #fff;
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* Spinner */
+    .spinner {
+      border: 5px solid rgba(255, 255, 255, 0.2);
+      border-top: 5px solid #1e40af;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite, glow 1.5s ease-in-out infinite;
+      box-shadow: 0 0 15px #2563eb;
+    }
+
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes glow { 0%,100% { box-shadow: 0 0 10px #2563eb; } 50% { box-shadow: 0 0 25px #3b82f6; } }
+
+    #loadingOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      flex-direction: column;
+      color: white;
+      font-weight: 500;
+      transition: opacity 0.4s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex">
+
+  <!-- Spinner Overlay -->
+  <div id="loadingOverlay">
+    <div class="spinner mb-6"></div>
+    <p class="text-lg">Please wait, signing you in...</p>
+  </div>
+
+  <!-- Left Section -->
+  <div class="hidden md:flex w-1/2 bg-blue-900 bg-cover bg-center relative"
+       style="background-image: url('./images/37114ef99924562cedf281ee10289c68990614f8.jpg');">
+    <div class="absolute inset-0 bg-blue-900 bg-opacity-80"></div>
+    <div class="relative z-10 flex flex-col justify-center items-center text-white text-center px-8 w-full h-full">
+      <a href="#" class="flex items-center gap-2 scale-90">
+        <span class="text-2xl text-[var(--brand-primary)]"> <img src="./images/photo_2025-10-26_16-16-28-removebg-preview.png" alt="" class="w-17 h-17 invert brightness-0 " style=" height: 74px;"> </span>
+        <span class="font-bold text-7xl text-decoration- underline text-white-600 ">1School</span>
+      </a>
+      <p class="text-xl italic mb-4" style="margin-top: 10px; margin-left: 20px;" >One Identity. Every Possibility.</p>
+
+      <div
+        class="bg-white text-blue-900 font-semibold px-4 py-2 flex items-center gap-2 justify-center mt-10 absolute bottom-14 rounded-2xl">
+        <img
+          src="./images/fa65f63e3c5df688d0b99feb0757c73ca78485e5.png"
+          alt="Power"
+          class="w-5 h-7"
+        />
+        Powered by YOUreka
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Section -->
+  <div class="w-full md:w-1/2 flex justify-center items-center px-6 md:px-12">
+    <div class="w-full max-w-md bg-white">
+
+      <div class="text-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Welcome Back</h2>
+        <p class="text-gray-500 text-sm mt-1">Sign in to access your digital education ecosystem</p>
+      </div>
+
+      <div class="flex justify-center mb-6">
+        <button id="userTab" class="bg-blue-700 text-white px-6 py-2 font-semibold rounded-l-lg">Login</button>
+        <button id="systemTab" class="border border-blue-700 text-blue-700 px-6 py-2 font-semibold rounded-r-lg">System Login</button>
+      </div>
+
+      <!-- USER LOGIN -->
+      <form id="userForm" class="space-y-4">
+        <div>
+          <label class="text-sm text-gray-600">Phone Number</label>
+          <div class="flex gap-2">
+            <select id="countryCode" class="border rounded px-2 py-2 bg-gray-50 focus:outline-none focus:border-blue-600">
+              <option value="+234" data-length="11">🇳🇬 +234</option>
+              <option value="+1" data-length="10">🇺🇸 +1</option>
+              <option value="+44" data-length="10">🇬🇧 +44</option>
+              <option value="+91" data-length="10">🇮🇳 +91</option>
+            </select>
+            <input type="text" id="userPhone" placeholder="Enter your phone number"
+              class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-600">
+          </div>
+          <p class="text-red-500 text-sm hidden" id="phoneError">Please enter a valid phone number.</p>
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Password</label>
+          <div class="relative">
+            <input type="password" id="userPassword" placeholder="Enter your password"
+              class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600 pr-10">
+            <i id="toggleUserPassword" class="fa-solid fa-eye absolute right-3 top-3 text-gray-500 cursor-pointer"></i>
+          </div>
+          <p class="text-red-500 text-sm hidden" id="passwordError">Please enter your password.</p>
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Select your School</label>
+          <select id="userSchool" class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600">
+            <option value="">Select School</option>
+            <option>UniCal</option>
+            <option>UniLag</option>
+            <option>UniPort</option>
+          </select>
+          <p class="text-red-500 text-sm hidden" id="schoolError">Please select your school.</p>
+        </div>
+
+        <button type="submit" id="userLoginBtn" class="w-full bg-blue-700 text-white py-2 rounded hover:bg-blue-800 transition">Log In</button>
+        <p class="text-sm text-gray-600 text-center mt-4">Don't have any account yet? <a href="SIGNUP.html" class="text-blue-600 font-medium hover:underline">Sign up</a></p>
+      </form>
+
+      <!-- SYSTEM LOGIN -->
+      <form id="systemForm" class="space-y-4 hidden">
+        <div>
+          <label class="text-sm text-gray-600">Institution Email</label>
+          <input type="email" id="sysEmail" placeholder="Enter your institution email" class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600">
+          <p class="text-red-500 text-sm hidden" id="sysEmailError">Please enter your institution email.</p>
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Password</label>
+          <div class="relative">
+            <input type="password" id="sysPassword" placeholder="Enter your password" class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600 pr-10">
+            <i id="toggleSysPassword" class="fa-solid fa-eye absolute right-3 top-3 text-gray-500 cursor-pointer"></i>
+          </div>
+          <p class="text-red-500 text-sm hidden" id="sysPasswordError">Please enter your password.</p>
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Institution Code</label>
+          <input type="text" id="sysCode" placeholder="Your unique institution identifier" class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600">
+          <p class="text-red-500 text-sm hidden" id="sysCodeError">Please enter your institution code.</p>
+        </div>
+
+        <button type="submit" id="sysLoginBtn" class="w-full bg-blue-700 text-white py-2 rounded hover:bg-blue-800 transition">Log In</button>
+        <p class="text-sm text-gray-600 text-center mt-4">Don't have any account yet? <a href="SIGNUP.html" class="text-blue-600 font-medium hover:underline">Sign up</a></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const userTab = document.getElementById("userTab");
+    const systemTab = document.getElementById("systemTab");
+    const userForm = document.getElementById("userForm");
+    const systemForm = document.getElementById("systemForm");
+    const overlay = document.getElementById("loadingOverlay");
+
+    // Tabs
+    userTab.onclick = () => {
+      userTab.classList.add("bg-blue-700","text-white");
+      systemTab.classList.remove("bg-blue-700","text-white");
+      systemTab.classList.add("border","border-blue-700","text-blue-700");
+      userForm.classList.remove("hidden");
+      systemForm.classList.add("hidden");
+    };
+    systemTab.onclick = () => {
+      systemTab.classList.add("bg-blue-700","text-white");
+      userTab.classList.remove("bg-blue-700","text-white");
+      userTab.classList.add("border","border-blue-700","text-blue-700");
+      systemForm.classList.remove("hidden");
+      userForm.classList.add("hidden");
+    };
+
+    // Password toggle
+    function togglePassword(id, iconId) {
+      const input = document.getElementById(id);
+      const icon = document.getElementById(iconId);
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.replace("fa-eye","fa-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.replace("fa-eye-slash","fa-eye");
+      }
+    }
+    document.getElementById("toggleUserPassword").onclick = () => togglePassword("userPassword","toggleUserPassword");
+    document.getElementById("toggleSysPassword").onclick = () => togglePassword("sysPassword","toggleSysPassword");
+
+    // Limit phone number length
+    const phoneInput = document.getElementById("userPhone");
+    const codeSelect = document.getElementById("countryCode");
+    const phoneError = document.getElementById("phoneError");
+
+    phoneInput.addEventListener("input", () => {
+      const len = parseInt(codeSelect.options[codeSelect.selectedIndex].dataset.length);
+      const val = phoneInput.value.replace(/\D/g,"");
+      phoneInput.value = val.slice(0, len);
+      if (val.length === len) phoneError.classList.add("hidden");
+    });
+
+    // Hide error while typing
+    function hideErrorOnInput(id, errorId) {
+      const field = document.getElementById(id);
+      const error = document.getElementById(errorId);
+      field.addEventListener("input", () => {
+        if (field.value.trim() !== "") error.classList.add("hidden");
+      });
+      if (field.tagName === "SELECT") {
+        field.addEventListener("change", () => {
+          if (field.value.trim() !== "") error.classList.add("hidden");
+        });
+      }
+    }
+
+    // Validation + spinner
+    function handleLogin(formId, redirectTo, fields, phoneField) {
+      const form = document.getElementById(formId);
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let valid = true;
+        fields.forEach(({id,errorId}) => {
+          const input = document.getElementById(id);
+          const error = document.getElementById(errorId);
+          if (!input.value.trim()) {
+            error.textContent = "This field is required.";
+            error.classList.remove("hidden");
+            valid = false;
+          }
+        });
+
+        // Phone length validation
+        if (phoneField) {
+          const len = parseInt(codeSelect.options[codeSelect.selectedIndex].dataset.length);
+          const val = phoneInput.value.replace(/\D/g,"");
+          if (val.length !== len) {
+            phoneError.textContent = "Invalid phone number length for selected country.";
+            phoneError.classList.remove("hidden");
+            valid = false;
+          }
+        }
+
+        if (valid) {
+          overlay.style.display = "flex";
+          setTimeout(() => {
+            overlay.style.display = "none";
+            window.location.href = redirectTo;
+          }, 2000);
+        }
+      });
+
+      fields.forEach(({id,errorId}) => hideErrorOnInput(id,errorId));
+    }
+
+    handleLogin("userForm","student dashboard.html",[
+      {id:"userPhone",errorId:"phoneError"},
+      {id:"userPassword",errorId:"passwordError"},
+      {id:"userSchool",errorId:"schoolError"}
+    ], true);
+
+    handleLogin("systemForm","system dashboard.html",[
+      {id:"sysEmail",errorId:"sysEmailError"},
+      {id:"sysPassword",errorId:"sysPasswordError"},
+      {id:"sysCode",errorId:"sysCodeError"}
+    ]);
+  </script>
+</body>
+</html>

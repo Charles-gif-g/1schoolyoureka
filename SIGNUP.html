@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1School | Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body class="bg-white min-h-screen flex">
+
+  <!-- Left Section -->
+  <div
+    class="hidden md:flex w-1/2 bg-blue-900 bg-cover bg-center relative"
+    style="background-image: url('./images/37114ef99924562cedf281ee10289c68990614f8.jpg');"
+  >
+    <div class="absolute inset-0 bg-blue-900 bg-opacity-80"></div>
+
+    <div class="relative z-10 flex flex-col justify-center items-center text-white text-center px-8 w-full h-full">
+      <a href="#" class="flex items-center gap-2 scale-90">
+        <span class="text-2xl text-[var(--brand-primary)]"> <img src="./images/photo_2025-10-26_16-16-28-removebg-preview.png" alt="" class="w-17 h-17 invert brightness-0 " style=" height: 74px;"> </span>
+        <span class="font-bold text-7xl text-decoration- underline text-white-600 ">1School</span>
+      </a>
+      <p class="text-xl italic mb-4" style="margin-top: 10px; margin-left: 20px;" >One Identity. Every Possibility.</p>
+
+      <div
+        class="bg-white text-blue-900 font-semibold px-4 py-2 flex items-center gap-2 justify-center mt-10 absolute bottom-14">
+        <img
+          src="./images/fa65f63e3c5df688d0b99feb0757c73ca78485e5.png"
+          alt="Power"
+          class="w-5 h-7"
+        />
+        Powered by YOUreka
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Section -->
+  <div class="w-full md:w-1/2 h-screen overflow-y-auto bg-white flex justify-center items-start px-6 md:px-12">
+    <div class="w-full max-w-md bg-white">
+      <div class="text-center mb-6" style="margin-top: 30px;">
+        <h2 class="text-2xl font-bold text-gray-800">Sign Up</h2>
+        <p class="text-gray-500 text-sm mt-1">
+          Get your secure digital identity and join your university
+        </p>
+      </div>
+
+      <form id="signupForm" class="space-y-4">
+        <!-- First and Last Name -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-gray-600">First Name *</label>
+            <input
+              type="text"
+              id="firstName"
+              placeholder="Enter first name"
+              class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600"
+            />
+            <p class="text-red-500 text-sm hidden" id="firstError">Required</p>
+          </div>
+          <div>
+            <label class="text-sm text-gray-600">Last Name *</label>
+            <input
+              type="text"
+              id="lastName"
+              placeholder="Enter last name"
+              class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600"
+            />
+            <p class="text-red-500 text-sm hidden" id="lastError">Required</p>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="text-sm text-gray-600">Email Address *</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="your.email@example.com"
+            class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600"
+          />
+          <p class="text-red-500 text-sm hidden" id="emailError">Enter a valid email.</p>
+        </div>
+
+        <!-- IDID -->
+        <div>
+          <label class="text-sm text-gray-600">IDID number (If you have one)</label>
+          <input
+            type="text"
+            id="idid"
+            placeholder="Enter your existing ID"
+            class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600"
+          />
+        </div>
+
+        <!-- University -->
+        <div>
+          <label class="text-sm text-gray-600">Select your University *</label>
+          <select
+            id="university"
+            class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600"
+          >
+            <option value="">Select University</option>
+            <option>UniCal</option>
+            <option>UniLag</option>
+            <option>UniPort</option>
+          </select>
+          <p class="text-red-500 text-sm hidden" id="uniError">Please select your university.</p>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="text-sm text-gray-600">Create Password *</label>
+          <div class="relative">
+            <input
+              type="password"
+              id="password"
+              placeholder="********"
+              class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600 pr-10"
+            />
+            <i
+              id="togglePassword"
+              class="fa-solid fa-eye absolute right-3 top-3 text-gray-500 cursor-pointer"
+            ></i>
+          </div>
+          <p class="text-red-500 text-sm hidden" id="passError">Password required.</p>
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+          <label class="text-sm text-gray-600">Confirm Password *</label>
+          <div class="relative">
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="********"
+              class="w-full border rounded px-3 py-2 mt-1 focus:outline-none focus:border-blue-600 pr-10"
+            />
+            <i
+              id="toggleConfirm"
+              class="fa-solid fa-eye absolute right-3 top-3 text-gray-500 cursor-pointer"
+            ></i>
+          </div>
+          <p class="text-red-500 text-sm hidden" id="confirmError">Passwords do not match.</p>
+        </div>
+
+        <!-- Terms Checkbox -->
+        <div class="flex items-start space-x-2">
+          <input type="checkbox" id="terms" class="mt-1" />
+          <label for="terms" class="text-sm text-gray-600">
+            By continuing, you agree to the
+            <a href="#" class="text-blue-700 hover:underline">Terms of Use</a> and
+            <a href="#" class="text-blue-700 hover:underline">Privacy Policy</a>.
+          </label>
+        </div>
+        <p class="text-red-500 text-sm hidden" id="termsError">Please agree to continue.</p>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          id="signupBtn"
+          class="w-full bg-blue-700 text-white py-2 rounded hover:bg-blue-800 transition"
+        >
+          Create My Account & IDID
+        </button>
+
+        <!-- Redirect -->
+        <p class="text-center text-sm text-gray-600 mt-4" style="margin-bottom: 30px;">
+          Already have an account?
+          <a href="login.html" class="text-blue-700 font-semibold hover:underline">Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  const togglePassword = document.getElementById("togglePassword");
+  const toggleConfirm = document.getElementById("toggleConfirm");
+  const password = document.getElementById("password");
+  const confirmPassword = document.getElementById("confirmPassword");
+
+  togglePassword.addEventListener("click", () => {
+    password.type = password.type === "password" ? "text" : "password";
+  });
+
+  toggleConfirm.addEventListener("click", () => {
+    confirmPassword.type = confirmPassword.type === "password" ? "text" : "password";
+  });
+
+  // Password validation function
+  function isValidPassword(pw) {
+    const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,}$/;
+    return regex.test(pw);
+  }
+
+  document.getElementById("signupForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    const fields = [
+      { id: "firstName", error: "firstError" },
+      { id: "lastName", error: "lastError" },
+      { id: "email", error: "emailError" },
+      { id: "university", error: "uniError" },
+      { id: "password", error: "passError" },
+    ];
+
+    fields.forEach(({ id, error }) => {
+      const input = document.getElementById(id);
+      const err = document.getElementById(error);
+      if (input.value.trim() === "") {
+        err.textContent = "Required";
+        err.classList.remove("hidden");
+        valid = false;
+      } else {
+        err.classList.add("hidden");
+      }
+    });
+
+    // Password strength validation
+    if (!isValidPassword(password.value)) {
+      document.getElementById("passError").textContent = "Password must be 8+ characters, include 1 uppercase, 1 number & 1 special character.";
+      document.getElementById("passError").classList.remove("hidden");
+      valid = false;
+    } else {
+      document.getElementById("passError").classList.add("hidden");
+    }
+
+    // Confirm password
+    if (password.value !== confirmPassword.value) {
+      document.getElementById("confirmError").classList.remove("hidden");
+      valid = false;
+    } else {
+      document.getElementById("confirmError").classList.add("hidden");
+    }
+
+    // Terms checkbox
+    const terms = document.getElementById("terms");
+    if (!terms.checked) {
+      document.getElementById("termsError").classList.remove("hidden");
+      valid = false;
+    } else {
+      document.getElementById("termsError").classList.add("hidden");
+    }
+
+    if (valid) {
+      const btn = document.getElementById("signupBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span class='spinner'></span> Creating account...`;
+
+      setTimeout(() => {
+        btn.innerHTML = "✅ Account Created!";
+        btn.classList.replace("bg-blue-700", "bg-green-600");
+        setTimeout(() => (window.location.href = "login.html"), 1500);
+      }, 2000);
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1School Services</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-primary: #0b63d8;
+      --brand-accent: #06b06d;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fadeUp {
+      animation: fadeUp 1s ease-out forwards;
+    }
+
+    .bg-brand-blue {
+      background-color: #0d47a1; /* Deep blue */
+    }
+
+    header {
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    header.scrolled {
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    #menuIcon{
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }  
+  </style>
+</head>
+
+<body class="antialiased text-gray-800">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow-sm fixed top-0 w-full z-30">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <span class="text-2xl text-[var(--brand-primary)]"> <img src="./images/photo_2025-10-26_16-16-28-removebg-preview.png" alt="" class="w-11 h-10"> </span>
+        <span class="font-bold text-4xl text-decoration- underline" style="color: #0057b8;">1School</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-8 font-semibold text-gray-700">
+        <a href="index.html" class="hover:text-blue-700">Home</a>
+        <a href="SERVICES.html" class="hover:text-blue-700">Services</a>
+        <a href="ABOUT.html" class="hover:text-blue-700 border-b-2 border-blue-700 pb-1">About Us</a>
+        <a href="BLOG.html" class="hover:text-blue-700">Blogs</a>
+      </nav>
+
+      <!-- Buttons -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="LOGIN.html" class="px-4 py-1 border border-blue-700 text-blue-700 rounded hover:bg-blue-700 hover:text-white transition">Log in</a>
+        <a href="SIGNUP.html" class="px-5 py-1.5 bg-blue-700 text-white rounded hover:bg-blue-800 transition">Sign up</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuToggle" class="md:hidden text-blue-700 text-2xl focus:outline-none">
+        <i id="menuIcon" class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden bg-white border-t border-gray-200 md:hidden transition-all duration-300">
+      <div class="flex flex-col px-6 py-4 space-y-4 font-semibold text-gray-700">
+        <a href="index.html" class="hover:text-blue-700">Home</a>
+        <a href="SERVICES.html" class="hover:text-blue-700">Services</a>
+        <a href="ABOUT.html" class="hover:text-blue-700">About Us</a>
+        <a href="BLOG.html" class="hover:text-blue-700">Blogs</a>
+        <a href="LOGIN.html" class="border border-blue-700 text-blue-700 rounded px-4 py-2 text-center hover:bg-blue-700 hover:text-white transition">Log in</a>
+        <a href="SIGNUP.html" class="bg-blue-700 text-white rounded px-4 py-2 text-center hover:bg-blue-800 transition">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="pt-16">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative flex items-center justify-center text-white h-screen">
+      <div class="absolute inset-0">
+    <img src="./images/e572ba7ed4cabc85dcbe95ad766c78702e4ab893.jpg" 
+         alt="Hero background" 
+         class="w-full h-full object-cover">
+    <!-- Strong Black Gradient Overlay (Left to Right) -->
+    <!-- <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/20"></div> -->
+  </div>
+
+      <div class="relative z-10 max-w-4xl text-center px-6 animate-fadeUp">
+        <span class="text-sm uppercase tracking-widest mb-6 bg-blue-500/20 px-3 py-1 inline-block rounded-full">
+          Revolutionary Education Technology
+        </span>
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6">
+          Intelligent. Inclusive. Impactful.
+        </h1>
+        <p class="text-lg md:text-xl mb-8 text-gray-200 max-w-3xl mx-auto">
+          1School is YOUreka’s flagship education transformation programme — digitally 
+          re-engineering how schools are managed, governed, financed, and transformed.
+        </p>
+        <p class="text-blue-300 font-medium italic">"One Identity. Every Possibility."</p>
+      </div>
+    </section>
+
+    <!-- REVOLUTION -->
+    <section id="revolution" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+
+        <div data-aos="fade-right">
+          <h2 class="text-xl font-semibold uppercase tracking-wider text-blue-600 mb-2">THE 1SCHOOL REVOLUTION</h2>
+          <h3 class="text-3xl font-bold text-gray-800 mb-6">
+            What Airbnb is to Lodging, 1School is to Education
+          </h3>
+          <p class="text-gray-600 mb-4">
+            We’re not just building software — we’re electrifying the future of African education 
+            through frugal innovation and inclusive design, even where WiFi is wishful thinking.
+          </p>
+          <p class="text-gray-600">
+            Connect every stakeholder — from classrooms to global opportunities — through 
+            intelligent digital identity and multi-channel accessibility.
+          </p>
+        </div>
+
+        <div class="relative h-96 flex items-center justify-center" data-aos="fade-left">
+          <img src="./images/7714c58acd7106f116c99f88c7272ea35b752c46.png" alt="">
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-16 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-2">The Six Pillars of Educational Transformation</h2>
+          <p class="text-gray-600 max-w-3xl mx-auto">
+            Each platform is a masterpiece of digital identity, designed to work independently 
+            yet thrive together in perfect digital harmony.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-blue-600" data-aos="fade-up">
+            <div class="mb-4 text-3xl text-blue-600"><i class="fas fa-id-card"></i></div>
+            <h3 class="text-xl font-semibold mb-2">IDID</h3>
+            <p class="text-gray-600 text-sm">
+              Digital ID system for every student, staff, and school, built on a robust blockchain 
+              architecture — turning IDs into trustable digital identities.
+            </p>
+          </div>
+
+          <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-green-600" data-aos="fade-up" data-aos-delay="100">
+            <div class="mb-4 text-3xl text-green-600"><i class="fas fa-wallet"></i></div>
+            <h3 class="text-xl font-semibold mb-2">PayIQue</h3>
+            <p class="text-gray-600 text-sm">
+              A digital wallet system for transparent fee payments, staff salaries, and 
+              educational micro-loans.
+            </p>
+          </div>
+
+          <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-yellow-600" data-aos="fade-up" data-aos-delay="200">
+            <div class="mb-4 text-3xl text-yellow-600"><i class="fas fa-hand-holding-heart"></i></div>
+            <h3 class="text-xl font-semibold mb-2">FundNet</h3>
+            <p class="text-gray-600 text-sm">
+              A global education crowdfunding system connecting donors, schools, and beneficiaries.
+            </p>
+          </div>
+
+          <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-red-600" data-aos="fade-up" data-aos-delay="300">
+            <div class="mb-4 text-3xl text-red-600"><i class="fas fa-network-wired"></i></div>
+            <h3 class="text-xl font-semibold mb-2">YOUlink</h3>
+            <p class="text-gray-600 text-sm">
+              A connectivity bridge that enables learning across broadband, SMS, and USSD.
+            </p>
+          </div>
+
+          <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-purple-600" data-aos="fade-up" data-aos-delay="400">
+            <div class="mb-4 text-3xl text-purple-600"><i class="fas fa-graduation-cap"></i></div>
+            <h3 class="text-xl font-semibold mb-2">AcademIQx</h3>
+            <p class="text-gray-600 text-sm">
+              Full academic management — from registration to grading and e-learning tools.
+            </p>
+          </div>
+
+          <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-orange-600" data-aos="fade-up" data-aos-delay="500">
+            <div class="mb-4 text-3xl text-orange-600"><i class="fas fa-microphone"></i></div>
+            <h3 class="text-xl font-semibold mb-2">EMNet</h3>
+            <p class="text-gray-600 text-sm">
+              A mass communication network that powers education awareness and school PR.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="revolution-cta" class="py-16 bg-white text-center" data-aos="fade-up">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Ready to Revolutionize Education?</h2>
+        <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+          Join the digital transformation movement that's rewriting the future of African 
+          education. Whether you're a school or an institution, your journey to excellence starts here.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#system-register" class="px-6 py-3 border border-[var(--brand-primary)] text-[var(--brand-primary)] font-semibold rounded-lg hover:bg-[var(--brand-primary)] hover:text-white transition">Register a System</a>
+          <a href="#user-register" class="px-6 py-3 bg-[var(--brand-primary)] text-white font-semibold rounded-lg hover:bg-[var(--brand-primary)]/90 transition">Sign Up</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+<footer class="bg-blue-900 text-white py-12 mt-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+
+      <!-- Brand / About -->
+      <div class="text-center md:text-left">
+        <a href="#" class="flex items-center gap-2">
+        <span class="text-2xl text-[var(--brand-primary)]"> <img src="./images/photo_2025-10-26_16-16-28-removebg-preview.png" alt="" class="w-9 h-8 invert brightness-0 "> </span>
+        <span class="font-bold text-3xl text-decoration- underline text-white-600 ">1School</span>
+      </a>
+        <p class="mt-2 text-sm leading-relaxed">
+          YOUreka's flagship education transformation programme —
+          digitally re-engineering how schools are managed, governed, financed, and transformed.
+          Built for Africa. Designed for scale.
+        </p>
+        <p class="italic mt-3 text-sm">"Smart is the New Common Sense!"</p>
+      </div>
+
+      <!-- Explore -->
+      <div class="text-center md:text-left">
+        <h4 class="font-semibold mb-3 text-lg border-b border-white/30 inline-block pb-1">Explore</h4>
+        <ul class="space-y-2 text-sm mt-2">
+          <li><a href="index.html" class="hover:underline hover:text-blue-200 transition">Home</a></li>
+          <li><a href="about.html" class="hover:underline hover:text-blue-200 transition">About Us</a></li>
+          <li><a href="services.html" class="hover:underline hover:text-blue-200 transition">Services</a></li>
+          <li><a href="blogs.html" class="hover:underline hover:text-blue-200 transition">Blogs</a></li>
+        </ul>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="text-center md:text-left">
+        <h4 class="font-semibold mb-3 text-lg border-b border-white/30 inline-block pb-1">Useful Links</h4>
+        <ul class="space-y-2 text-sm mt-2">
+          <li><a href="privacy.html" class="hover:underline hover:text-blue-200 transition">Privacy Policy</a></li>
+          <li><a href="terms.html" class="hover:underline hover:text-blue-200 transition">Terms of Use</a></li>
+          <li><a href="refund.html" class="hover:underline hover:text-blue-200 transition">Refund Policy</a></li>
+          <li><a href="faq.html" class="hover:underline hover:text-blue-200 transition">Help / FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="text-center md:text-left">
+        <h4 class="font-semibold mb-3 text-lg border-b border-white/30 inline-block pb-1">Contact</h4>
+        <ul class="space-y-2 text-sm mt-2">
+          <li><i class="fa-solid fa-location-dot mr-2"></i> Calabar / Abuja</li>
+          <li><i class="fa-solid fa-phone mr-2"></i> 0802-345-9800</li>
+          <li><i class="fa-solid fa-envelope mr-2"></i> YOUreka@mail.com</li>
+        </ul>
+        <div class="flex justify-center md:justify-start gap-4 mt-4 text-lg">
+          <a href="#" class="hover:text-blue-300"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-blue-300"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="hover:text-blue-300"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="hover:text-blue-300"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="border-t border-white/20 mt-10 pt-4 text-center text-xs text-white/70">
+    © 2025 YOUreka Technology. All rights reserved.
+  </div>
+</footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });"
+    class="hidden fixed bottom-6 right-6 px-4 py-2 bg-blue-700 text-white font-semibold rounded-full shadow-lg hover:bg-blue-800 transition">
+    ↑
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+       if (menuIcon.classList.contains('fa-bars')){
+        menuIcon.classList.remove('fa-bars');
+        menuIcon.classList.add('fa-xmark');
+       }
+       else{
+        menuIcon.classList.remove('fa-xmark')
+        menuIcon.classList.add('fa-bars');
+       }
+    });
+
+    const backToTopBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backToTopBtn.classList.toggle("hidden",  window.scrollY < 200);
+    });
+
+    // Navbar scroll effect
+    const header = document.querySelector("header");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    });
+  </script>
+
+</body>
+</html>
+

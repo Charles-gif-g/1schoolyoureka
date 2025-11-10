@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1School | System Registration</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+</style>
+</head>
+<body class="min-h-screen flex bg-gray-100">
+
+<!-- Left Section -->
+<div class="hidden md:flex w-1/2 h-screen bg-blue-900 bg-cover bg-center relative" 
+     style="background-image: url('./images/37114ef99924562cedf281ee10289c68990614f8.jpg');">
+  <div class="absolute inset-0 bg-blue-900 bg-opacity-80"></div>
+  <div class="relative z-10 flex flex-col justify-center items-center text-white text-center px-8 w-full h-full">
+    <a href="#" class="flex items-center gap-2 scale-90">
+        <span class="text-2xl text-[var(--brand-primary)]"> <img src="./images/photo_2025-10-26_16-16-28-removebg-preview.png" alt="" class="w-17 h-17 invert brightness-0 " style=" height: 74px;"> </span>
+        <span class="font-bold text-7xl text-decoration- underline text-white-600 ">1School</span>
+      </a>
+      <p class="text-xl italic mb-4" style="margin-top: 10px; margin-left: 20px;" >One Identity. Every Possibility.</p>
+
+      <div
+        class="bg-white text-blue-900 font-semibold px-4 py-2 flex items-center gap-2 justify-center mt-10 absolute bottom-14">
+        <img
+          src="./images/fa65f63e3c5df688d0b99feb0757c73ca78485e5.png"
+          alt="Power"
+          class="w-5 h-7"
+        />
+        Powered by YOUreka
+    </div>
+  </div>
+</div>
+
+<!-- Right Section -->
+<div class="w-full md:w-1/2 h-screen overflow-y-auto bg-white flex justify-center items-start py-6">
+  <div class="w-full max-w-md px-6">
+
+    <div class="text-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">Create An Account For A System</h2>
+      <p class="text-gray-500 text-sm mt-1">Transform your university with digital education management</p>
+    </div>
+
+    <form id="systemRegister" class="space-y-4">
+
+      <!-- System Name -->
+      <div>
+        <label class="text-sm text-gray-600">System Name *</label>
+        <select id="systemName" class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-600">
+          <option value="">Select System</option>
+          <option>University of Calabar</option>
+          <option>University of Lagos</option>
+          <option>University of Port Harcourt</option>
+        </select>
+        <p class="text-red-500 text-sm hidden" id="sysNameError">Please select a system name.</p>
+      </div>
+
+      <!-- Abbreviation and Year -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm text-gray-600">System Acronym *</label>
+          <input type="text" id="abbr" placeholder="e.g. UniCal" class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-600"/>
+          <p class="text-red-500 text-sm hidden" id="abbrError">Required</p>
+        </div>
+        <div>
+          <label class="text-sm text-gray-600">Year Established *</label>
+          <input type="number" id="year" placeholder="e.g. 1984" class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-600"/>
+          <p class="text-red-500 text-sm hidden" id="yearError">Required</p>
+        </div>
+      </div>
+
+      <!-- Official Email -->
+      <div>
+        <label class="text-sm text-gray-600">Official Email *</label>
+        <input type="email" id="email" placeholder="Enter an official email" class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-600"/>
+        <p class="text-red-500 text-sm hidden" id="emailError">Enter a valid email.</p>
+      </div>
+
+      <!-- Phone Number with Country Code -->
+      <div>
+        <label class="text-sm text-gray-600">Phone Number *</label>
+        <div class="flex gap-2">
+          <select id="countryCode" class="border rounded px-2 py-2 bg-gray-50 focus:outline-none focus:border-blue-600">
+            <option value="+234" data-length="10">🇳🇬 +234</option>
+            <option value="+1" data-length="10">🇺🇸 +1</option>
+            <option value="+44" data-length="10">🇬🇧 +44</option>
+            <option value="+91" data-length="10">🇮🇳 +91</option>
+          </select>
+          <input type="text" id="phone" placeholder="Enter phone number" class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-600"/>
+        </div>
+        <p class="text-red-500 text-sm hidden" id="phoneError">Please enter a valid phone number.</p>
+      </div>
+
+      <!-- Website -->
+      <div>
+        <label class="text-sm text-gray-600">Website *</label>
+        <input type="text" id="website" placeholder="e.g. myuniversity.edu.ng" class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-600"/>
+        <p class="text-red-500 text-sm hidden" id="webError">Enter a valid website.</p>
+      </div>
+
+      <!-- Address -->
+      <div>
+        <label class="text-sm text-gray-600">Complete Address *</label>
+        <textarea id="address" placeholder="Enter full address and postal code" class="w-full border rounded px-3 py-2 focus:outline-none focus:border-blue-600"></textarea>
+        <p class="text-red-500 text-sm hidden" id="addrError">Required</p>
+      </div>
+
+      <!-- Checkbox -->
+      <div class="flex items-start space-x-2">
+        <input type="checkbox" id="agree" class="mt-1"/>
+        <label for="agree" class="text-sm text-gray-600">
+          I have the authority to register this institution and agree to the
+          <a href="#" class="text-blue-700 hover:underline">Terms of Service</a> and
+          <a href="#" class="text-blue-700 hover:underline">Privacy Policy</a>.
+        </label>
+      </div>
+      <p class="text-red-500 text-sm hidden" id="agreeError">Please agree to continue.</p>
+
+      <!-- Submit -->
+      <button type="submit" id="registerBtn" class="w-full bg-blue-700 text-white py-2 rounded hover:bg-blue-800 transition">
+        Register System & Create System IDID
+      </button>
+
+      <p class="text-center text-sm text-gray-600 mt-4">
+        Already registered your institution?
+        <a href="login.html" class="text-blue-700 font-semibold hover:underline">Access your portal →</a>
+      </p>
+
+    </form>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById("systemRegister");
+const phoneInput = document.getElementById("phone");
+const countrySelect = document.getElementById("countryCode");
+const phoneError = document.getElementById("phoneError");
+
+phoneInput.addEventListener("input", () => {
+  const maxLen = parseInt(countrySelect.selectedOptions[0].dataset.length);
+  const val = phoneInput.value.replace(/\D/g, "");
+  phoneInput.value = val.slice(0, maxLen);
+  if (val.length === maxLen) phoneError.classList.add("hidden");
+});
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  let valid = true;
+
+  const fields = [
+    { id: "systemName", error: "sysNameError" },
+    { id: "abbr", error: "abbrError" },
+    { id: "year", error: "yearError" },
+    { id: "email", error: "emailError" },
+    { id: "phone", error: "phoneError" },
+    { id: "website", error: "webError" },
+    { id: "address", error: "addrError" },
+  ];
+
+  fields.forEach(({ id, error }) => {
+    const input = document.getElementById(id);
+    const err = document.getElementById(error);
+    if (!input.value.trim()) {
+      err.classList.remove("hidden");
+      valid = false;
+    } else {
+      err.classList.add("hidden");
+    }
+  });
+
+  const maxLen = parseInt(countrySelect.selectedOptions[0].dataset.length);
+  const phoneVal = phoneInput.value.replace(/\D/g, "");
+  if (phoneVal.length !== maxLen) {
+    phoneError.textContent = `Phone number must be ${maxLen} digits for selected country.`;
+    phoneError.classList.remove("hidden");
+    valid = false;
+  }
+
+  const agree = document.getElementById("agree");
+  if (!agree.checked) {
+    document.getElementById("agreeError").classList.remove("hidden");
+    valid = false;
+  } else {
+    document.getElementById("agreeError").classList.add("hidden");
+  }
+
+  // Website auto-prepend https://
+  const websiteInput = document.getElementById("website");
+  let websiteVal = websiteInput.value.trim();
+  if (websiteVal && !websiteVal.startsWith("http://") && !websiteVal.startsWith("https://")) {
+    websiteVal = "https://" + websiteVal;
+  }
+  websiteInput.value = websiteVal;
+
+  if (valid) {
+    const btn = document.getElementById("registerBtn");
+    btn.disabled = true;
+    btn.innerHTML = `<span class='spinner'></span> Registering...`;
+    setTimeout(() => {
+      btn.innerHTML = "✅ System Registered Successfully!";
+      btn.classList.replace("bg-blue-700","bg-green-600");
+      setTimeout(() => window.location.href = "login.html", 1500);
+    }, 2000);
+  }
+});
+</script>
+
+</body>
+</html>

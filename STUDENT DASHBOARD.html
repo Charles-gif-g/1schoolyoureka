@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>1School — Dashboard (Integrated)</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* small helpers */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Fade-in for entire dashboard */
+    .fade-in { opacity: 0; transform: translateY(10px); animation: fadeInUp 0.5s ease forwards; }
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* fixed header / sidebar layout */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
+    #sidebar {
+      position: fixed;
+      top: 4rem; /* header height */
+      left: 0;
+      width: 16rem; /* 64 */
+      height: calc(100vh - 4rem);
+      overflow: hidden; /* DO NOT allow sidebar scroll on desktop */
+      z-index: 40;
+      transition: transform .28s cubic-bezier(.2,.9,.2,1), opacity .28s;
+    }
+
+    /* main area is the only scrollable region */
+    #main {
+      padding-top: 4.5rem; /* space for header */
+      height: calc(100vh - 4.5rem);
+      margin-left: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 768px) { #main { margin-left: 16rem; } }
+
+    /* mobile sidebar slide in */
+    #mobileSidebar {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: stretch;
+    }
+    #mobileSidebar.open { display: flex; }
+    #mobileSidebar .panel {
+      width: 16rem;
+      max-width: 80%;
+      background: white; /* user requested white on mobile */
+      box-shadow: 0 18px 40px rgba(2,6,23,.25);
+      transform: translateX(-8px);
+      animation: slideIn .25s ease forwards;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(-18px); opacity: 0 }
+      to { transform: translateX(0); opacity: 1 }
+    }
+
+    /* overlay blur */
+    .overlay-blur {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    /* modal base (used for logout and notification details) */
+    .modal-root { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 70; }
+    .modal-root.open { display: flex; }
+    .modal-card { background: white; border-radius: .6rem; box-shadow: 0 18px 40px rgba(2,6,23,.16); width: 94%; max-width: 520px; padding: 1.25rem; transform: translateY(6px) scale(.98); opacity: 0; animation: modalIn .22s ease forwards; }
+    @keyframes modalIn { to { transform: translateY(0) scale(1); opacity: 1; } }
+
+    /* ensure header is above everything */
+    .header-left-ham { order: -1; } /* keep hamburger at extreme left visually */
+
+    /* small responsive tweaks */
+    @media (max-width: 640px) {
+      /* collapse user text to just image on mobile (as requested) */
+      .user-full { display: none; }
+      .user-only-pic { display: inline-block; }
+      header .container { padding-left: .75rem; padding-right: .75rem; }
+    }
+    @media (min-width: 641px) {
+      .user-only-pic { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-[#f4f9ff] text-gray-800 antialiased fade-in">
+
+  <!-- TOP NAV (fixed) -->
+  <header class="h-16 bg-white border-b border-gray-200">
+    <div class="container max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <!-- HAMBURGER (left end) -->
+        <button id="mobileSidebarBtn" class="md:hidden p-2 rounded hover:bg-gray-100 text-[#134dab] header-left-ham" aria-label="Open sidebar">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3">
+          <img src="./images/photo_2025-10-26_16-16-28-removebg-preview.png" alt="logo" class="w-9 h-8 object-contain">
+          <span class="font-bold text-2xl text-[#0057b8]">1School</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- NOTIFICATION -->
+        <div class="relative" id="notifWrap">
+          <button id="notifBtn" class="p-2 rounded hover:bg-gray-100" aria-haspopup="true" aria-expanded="false">
+            <i class="fa-solid fa-bell text-gray-600 text-lg"></i>
+            <span id="notifCount" class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs rounded-full px-1.5">2</span>
+          </button>
+
+          <!-- notification dropdown -->
+          <div id="notifMenu" class="hidden absolute right-0 mt-2 w-80 bg-white border rounded-lg shadow-lg overflow-hidden z-50">
+            <div class="px-4 py-3 border-b flex items-center justify-between">
+              <h4 class="font-semibold">Notifications</h4>
+              <button id="notifClear" class="text-xs text-blue-600 hover:underline">Clear</button>
+            </div>
+            <ul id="notifList" class="max-h-60 overflow-y-auto no-scrollbar text-sm">
+              <!-- injected -->
+            </ul>
+            <div class="px-4 py-2 border-t text-center text-xs text-gray-600">Click to open</div>
+          </div>
+        </div>
+
+        <!-- USER -->
+        <div class="flex items-center border border-gray-300 rounded-md px-2 py-1 gap-2">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" class="h-8 w-8 rounded-md object-cover sm:mr-2" alt="User" />
+          <div class="hidden sm:flex flex-col user-full">
+            <span class="font-semibold text-sm">Faith Ayo</span>
+            <span class="text-xs text-gray-500 -mt-0.5">Institution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR (fixed on desktop) -->
+  <aside id="sidebar" class="bg-[#e8f6ff] border-r border-gray-200 hidden md:flex flex-col">
+    <nav class="mt-4 flex flex-col">
+      <a href="#" class="menu-item flex items-center gap-3 px-5 py-3 text-[#134dab] bg-white border-l-4 border-[#134dab] font-semibold" data-section="overview">
+        <i class="fa-solid fa-chart-line w-4"></i><span>Overview</span>
+      </a>
+      <a href="#" class="menu-item flex items-center gap-3 px-5 py-3 hover:bg-white hover:text-[#134dab]" data-section="wallet">
+        <i class="fa-solid fa-wallet w-4"></i><span>IDID Wallet</span>
+      </a>
+      <a href="#" class="menu-item flex items-center gap-3 px-5 py-3 hover:bg-white hover:text-[#134dab]" data-section="results">
+        <i class="fa-solid fa-file-lines w-4"></i><span>Results</span>
+      </a>
+      <a href="#" class="menu-item flex items-center gap-3 px-5 py-3 hover:bg-white hover:text-[#134dab]" data-section="community">
+        <i class="fa-solid fa-users w-4"></i><span>Community</span>
+      </a>
+      <a href="#" class="menu-item flex items-center gap-3 px-5 py-3 hover:bg-white hover:text-[#134dab]" data-section="payments">
+        <i class="fa-solid fa-credit-card w-4"></i><span>Payments</span>
+      </a>
+      <a href="#" class="menu-item flex items-center gap-3 px-5 py-3 hover:bg-white hover:text-[#134dab]" data-section="info">
+        <i class="fa-solid fa-circle-info w-4"></i><span>Info Desk</span>
+      </a>
+      <a href="#" class="menu-item flex items-center gap-3 px-5 py-3 hover:bg-white hover:text-[#134dab]" data-section="settings">
+        <i class="fa-solid fa-gear w-4"></i><span>Settings</span>
+      </a>
+      <!-- Logout appended into the same list (as requested) -->
+      <a href="#" id="logoutLinkDesktop" class="menu-item mt-4 flex items-center gap-3 px-5 py-3 hover:bg-white hover:text-[#134dab] text-red-600">
+        <i class="fa-solid fa-right-from-bracket w-4"></i><span>Logout</span>
+      </a>
+    </nav>
+
+    <div class="mt-auto mb-6 flex items-center gap-2 justify-center px-4">
+      <img src="./images/fa65f63e3c5df688d0b99feb0757c73ca78485e5.png" alt="power" class="w-5 h-7" />
+      <span class="text-sm font-semibold">Powered by YOUreka</span>
+    </div>
+  </aside>
+
+  <!-- MOBILE SIDEBAR (overlay + panel) -->
+  <div id="mobileSidebar" class="">
+    <div id="mobileOverlay" class="overlay-blur hidden"></div>
+    <div class="panel hidden">
+      <div class="p-4 border-b flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img src="./images/photo_2025-10-26_16-16-28-removebg-preview.png" alt="logo" class="w-8 h-8 object-contain">
+          <span class="font-bold text-lg text-[#0057b8]">1School</span>
+        </div>
+        <button id="mobileClose" class="p-2 rounded hover:bg-gray-100"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <nav class="p-4 flex flex-col gap-1">
+        <a href="#" class="mobile-menu-item px-4 py-3 rounded hover:bg-gray-100" data-section="overview">Overview</a>
+        <a href="#" class="mobile-menu-item px-4 py-3 rounded hover:bg-gray-100" data-section="wallet">IDID Wallet</a>
+        <a href="#" class="mobile-menu-item px-4 py-3 rounded hover:bg-gray-100" data-section="results">Results</a>
+        <a href="#" class="mobile-menu-item px-4 py-3 rounded hover:bg-gray-100" data-section="community">Community</a>
+        <a href="#" class="mobile-menu-item px-4 py-3 rounded hover:bg-gray-100" data-section="payments">Payments</a>
+        <a href="#" class="mobile-menu-item px-4 py-3 rounded hover:bg-gray-100" data-section="info">Info Desk</a>
+        <a href="#" class="mobile-menu-item px-4 py-3 rounded hover:bg-gray-100" data-section="settings">Settings</a>
+        <!-- Logout in mobile list (same group) -->
+        <a href="#" id="logoutLinkMobile" class="mobile-menu-item px-4 py-3 rounded hover:bg-gray-100 text-red-600">Logout</a>
+      </nav>
+
+      <div class="p-4 border-t">
+        <div class="flex items-center gap-2 justify-center">
+          <img src="./images/fa65f63e3c5df688d0b99feb0757c73ca78485e5.png" alt="power" class="w-5 h-7" />
+          <span class="text-sm font-semibold">Powered by YOUreka</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN (only scrollable region) -->
+  <main id="main" class="pt-5 pb-8 px-4 sm:px-6 lg:px-8">
+    <!-- Page header -->
+    <div id="pageHeader" class="mb-4">
+       <h1 class="text-lg font-semibold text-gray-700 mb-2">Welcome Joy Peace,</h1>
+      <h1 id="pageTitle" class="text-2xl font-bold text-gray-800 bg-[#134dab] p-2 text-white">Overview</h1>
+      
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Left column -->
+      <section id="leftCol" class="space-y-6">
+        <!-- Wallet -->
+        <div id="section-wallet" class="bg-[#134dab] text-white p-6 rounded-lg shadow-md">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-semibold text-sm">IDID Wallet Balance</h3>
+              <p id="walletAmount" class="text-3xl font-bold mt-2">₦25,400</p>
+              <p class="text-blue-200 text-sm mt-1">Available for school fees, services, and transactions</p>
+            </div>
+            <div class="flex flex-col items-end gap-3">
+              <button id="toggleWallet" class="p-2 rounded hover:bg-white/10" aria-pressed="false" title="Show / hide amount">
+                <i id="toggleIcon" class="fa-solid fa-eye text-white/90"></i>
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 flex gap-3">
+            <button class="btn-solid bg-[#0b63d8] px-4 py-2 rounded text-white" data-action="add-funds">Add Funds</button>
+            <button class="btn-solid bg-[#0b63d8] px-4 py-2 rounded text-white" data-action="pay-fees">Pay Fees</button>
+            <button class="btn-solid bg-[#0b63d8] px-4 py-2 rounded text-white" data-action="history">History</button>
+          </div>
+        </div>
+
+        <!-- Stats grid -->
+        <div id="section-stats" class="grid sm:grid-cols-2 gap-4">
+          <article class="bg-white p-5 rounded-lg shadow hover:shadow-lg border-l-4 border-blue-600 transition">
+            <h4 class="text-sm text-gray-600">Current GPA</h4>
+            <div class="text-3xl font-bold text-gray-900 mt-2">3.67</div>
+            <div class="text-xs text-blue-600 mt-1">+0.12 this semester</div>
+          </article>
+          <article class="bg-white p-5 rounded-lg shadow hover:shadow-lg border-l-4 border-red-500 transition">
+            <h4 class="text-sm text-gray-600">Attendance Rate</h4>
+            <div class="text-3xl font-bold text-gray-900 mt-2">92%</div>
+            <div class="text-xs text-red-500 mt-1">+15% this month</div>
+          </article>
+          <article class="bg-white p-5 rounded-lg shadow hover:shadow-lg border-l-4 border-purple-500 transition">
+            <h4 class="text-sm text-gray-600">Pending Assignments</h4>
+            <div class="text-3xl font-bold text-gray-900 mt-2">3</div>
+            <div class="text-xs text-purple-600 mt-1">2 due this week</div>
+          </article>
+          <article class="bg-white p-5 rounded-lg shadow hover:shadow-lg border-l-4 border-green-500 transition">
+            <h4 class="text-sm text-gray-600">Credits Earned</h4>
+            <div class="text-3xl font-bold text-gray-900 mt-2">84</div>
+            <div class="text-xs text-green-600 mt-1">36 more needed</div>
+          </article>
+        </div>
+
+        <!-- Events (with add/edit/delete) -->
+        <section id="events" class="bg-white rounded-lg shadow-md p-5 mt-6 border border-gray-200">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-gray-800">Upcoming Events</h2>
+            <button id="addEvent" class="text-blue-600 hover:text-blue-800 transition" title="Add new event">
+              <i class="fa-solid fa-plus text-sm"></i>
+            </button>
+          </div>
+
+          <div id="eventList" class="divide-y divide-gray-200">
+            <div class="flex justify-between items-center py-3">
+              <div>
+                <h4 class="font-semibold text-gray-700">Chemistry Lab Practical</h4>
+                <p class="text-sm text-gray-500">24 Sep • 10:00 AM - 1:00 PM</p>
+              </div>
+              <div class="flex gap-3">
+                <button class="text-blue-500 hover:text-blue-800 editEvent" title="Edit this event"><i class="fa-solid fa-pen text-sm"></i></button>
+                <button class="text-red-500 hover:text-red-700 deleteEvent" title="Delete this event"><i class="fa-solid fa-trash text-sm"></i></button>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center py-3">
+              <div>
+                <h4 class="font-semibold text-gray-700">Project Presentation</h4>
+                <p class="text-sm text-gray-500">28 Sep • 2:00 PM - 4:00 PM</p>
+              </div>
+              <div class="flex gap-3">
+                <button class="text-blue-500 hover:text-blue-800 editEvent" title="Edit this event"><i class="fa-solid fa-pen text-sm"></i></button>
+                <button class="text-red-500 hover:text-red-700 deleteEvent" title="Delete this event"><i class="fa-solid fa-trash text-sm"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Right column -->
+      <aside id="rightCol" class="space-y-6">
+        <div id="section-activity" class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="font-bold mb-4 text-gray-800">Recent Activity</h3>
+          <div class="space-y-4">
+            <div class="flex gap-4 items-start">
+              <div class="w-10 h-10 rounded-md bg-green-500 flex items-center justify-center text-white"><i class="fa-solid fa-check"></i></div>
+              <div>
+                <div class="font-semibold">Payment processed successfully</div>
+                <div class="text-xs text-gray-500">9 minutes ago</div>
+              </div>
+            </div>
+            <div class="flex gap-4 items-start">
+              <div class="w-10 h-10 rounded-md bg-purple-500 flex items-center justify-center text-white"><i class="fa-solid fa-calendar-check"></i></div>
+              <div>
+                <div class="font-semibold">Schedule updated for next week</div>
+                <div class="text-xs text-gray-500">15 minutes ago</div>
+              </div>
+            </div>
+            <div class="flex gap-4 items-start">
+              <div class="w-10 h-10 rounded-md bg-blue-500 flex items-center justify-center text-white"><i class="fa-solid fa-id-card"></i></div>
+              <div>
+                <div class="font-semibold">ID card request approved</div>
+                <div class="text-xs text-gray-500">3 hours ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="section-quicklinks" class="bg-white p-6 rounded-lg shadow-md grid sm:grid-cols-2 gap-4">
+          <button class="quick-card border rounded-lg p-4 hover:shadow-md hover:bg-blue-50 transition" data-href="https://portal.unical.edu.ng">
+            <div class="text-2xl text-[#134dab] mb-2"><i class="fa-solid fa-book-open"></i></div>
+            <div class="font-semibold">View Course</div>
+          </button>
+          <button class="quick-card border rounded-lg p-4 hover:shadow-md hover:bg-blue-50 transition" data-href="https://portal.unical.edu.ng">
+            <div class="text-2xl text-yellow-500 mb-2"><i class="fa-solid fa-chart-bar"></i></div>
+            <div class="font-semibold">Check Results</div>
+          </button>
+          <button class="quick-card border rounded-lg p-4 hover:shadow-md hover:bg-blue-50 transition" data-action="pay-fees">
+            <div class="text-2xl text-green-600 mb-2"><i class="fa-solid fa-credit-card"></i></div>
+            <div class="font-semibold">Make Payment</div>
+          </button>
+          <button class="quick-card border rounded-lg p-4 hover:shadow-md hover:bg-blue-50 transition" data-action="set-goals">
+            <div class="text-2xl text-red-500 mb-2"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="font-semibold">Set Goals</div>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- placeholder / dynamic injected content container will appear here when needed -->
+  </main>
+
+  <!-- LOGOUT MODAL (blur overlay + centered) -->
+  <div id="logoutModal" class="modal-root " aria-hidden="true">
+    <div class="overlay-blur" id="logoutModalOverlay"></div>
+    <div class="modal-card center">
+      <div class="flex items-start gap-4">
+        <div class="text-red-600 text-3xl"><i class="fa-solid fa-triangle-exclamation text-red-500 text-4xl mb-3 "></i></div>
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Confirm Logout</h3>
+          <p class="text-sm text-gray-600 mt-1">Are you sure you want to log out of your account?</p>
+        </div>
+      </div>
+      <div class="mt-4 flex justify-end gap-3">
+        <button id="cancelLogout" class="px-4 py-2 rounded border border-gray-200 hover:bg-gray-100">Cancel</button>
+        <button id="confirmLogout" class="px-4 py-2 rounded bg-red-600 text-white hover:bg-red-700">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification detail modal (re-used style) -->
+  <div id="notifDetailModal" class="modal-root" aria-hidden="true">
+    <div class="overlay-blur" id="notifModalOverlay"></div>
+    <div class="modal-card">
+      <div class="flex justify-between items-start">
+        <h3 id="notifDetailTitle" class="text-lg font-semibold">Notification</h3>
+        <button id="notifClose" class="text-gray-500 hover:text-gray-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="notifDetailBody" class="mt-3 text-sm text-gray-700"></div>
+      <div class="mt-4 text-right">
+        <button id="notifOk" class="px-4 py-2 bg-[#134dab] text-white rounded hover:bg-blue-800">Okay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event modal (re-used) -->
+  <div id="eventModal" class="modal-root" aria-hidden="true">
+    <div class="overlay-blur"></div>
+    <div class="modal-card">
+      <h3 id="modalTitle" class="text-lg font-semibold">Add New Event</h3>
+      <form id="eventForm" class="space-y-3 mt-3">
+        <div>
+          <label class="text-sm text-gray-600">Event Name</label>
+          <input id="eventName" class="w-full border rounded px-3 py-2 mt-1" placeholder="Event name" required>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="eventDate" type="date" class="w-full border rounded px-3 py-2" required>
+          <input id="eventTime" type="time" class="w-full border rounded px-3 py-2" required>
+        </div>
+        <div class="flex justify-end gap-3">
+          <button type="button" id="cancelEvent" class="px-4 py-2 border rounded hover:bg-gray-100">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-[#134dab] text-white rounded">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Minimal inline button classes to keep consistent look -->
+  <style>
+    .btn-solid { background: #0b63d8; color: white; padding: .5rem .75rem; border-radius: .375rem; font-weight:600; }
+  </style>
+
+  <!-- INTERACTIVITY -->
+  <script>
+    /* ------------ Notifications data + render ------------ */
+    const notifications = [
+      { id: 1, title: 'ID card ready', body: 'Your official school ID is ready for pickup.' },
+      { id: 2, title: 'Fee payment confirmed', body: 'Payment of ₦25,400 was processed.' }
+    ];
+
+    const notifBtn = document.getElementById('notifBtn');
+    const notifMenu = document.getElementById('notifMenu');
+    const notifList = document.getElementById('notifList');
+    const notifCount = document.getElementById('notifCount');
+    const notifDetailModal = document.getElementById('notifDetailModal');
+    const notifDetailTitle = document.getElementById('notifDetailTitle');
+    const notifDetailBody = document.getElementById('notifDetailBody');
+    const notifClose = document.getElementById('notifClose');
+    const notifOk = document.getElementById('notifOk');
+
+    function renderNotifications() {
+      notifList.innerHTML = '';
+      if (!notifications.length) {
+        const li = document.createElement('li');
+        li.className = 'px-4 py-3 text-sm text-gray-500';
+        li.textContent = 'No notifications';
+        notifList.appendChild(li);
+        notifCount.textContent = 0;
+        return;
+      }
+      Array.from(notifications).reverse().forEach(n => {
+        const li = document.createElement('li');
+        li.className = 'px-4 py-2 hover:bg-gray-50 cursor-pointer border-b';
+        li.textContent = n.title;
+        li.dataset.id = n.id;
+        li.addEventListener('click', () => openNotificationDetail(n.id));
+        notifList.appendChild(li);
+      });
+      notifCount.textContent = notifications.length;
+    }
+    renderNotifications();
+
+    notifBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!notifBtn.contains(e.target) && !notifMenu.contains(e.target)) notifMenu.classList.add('hidden');
+    });
+
+    function openNotificationDetail(id) {
+      const n = notifications.find(x => x.id === Number(id));
+      if (!n) return;
+      notifDetailTitle.textContent = n.title;
+      notifDetailBody.textContent = n.body;
+      notifDetailModal.classList.add('open');
+      notifMenu.classList.add('hidden');
+    }
+    notifClose.addEventListener('click', () => notifDetailModal.classList.remove('open'));
+    notifOk.addEventListener('click', () => notifDetailModal.classList.remove('open'));
+    document.getElementById('notifClear').addEventListener('click', () => {
+      notifications.length = 0; renderNotifications(); notifMenu.classList.add('hidden');
+    });
+
+    /* ------------ Sidebar (mobile) toggle + behavior ------------ */
+    const mobileSidebarBtn = document.getElementById('mobileSidebarBtn');
+    const mobileSidebar = document.getElementById('mobileSidebar');
+    const mobileOverlay = document.getElementById('mobileOverlay') || document.getElementById('mobileOverlay');
+    const mobilePanel = document.querySelector('#mobileSidebar .panel');
+    const mobileClose = document.getElementById('mobileClose');
+
+    function openMobileSidebar() {
+      mobileSidebar.classList.add('open');
+      mobileSidebar.querySelector('.panel').classList.remove('hidden');
+      mobileSidebar.querySelector('#mobileOverlay').classList.remove('hidden');
+      mobileSidebar.classList.add('open'); // for CSS hook
+      document.body.style.overflow = 'hidden'; // prevent body scroll while mobile sidebar open
+    }
+
+    function closeMobileSidebar() {
+      mobileSidebar.classList.remove('open');
+      if (mobileSidebar.querySelector('.panel')) mobileSidebar.querySelector('.panel').classList.add('hidden');
+      if (mobileSidebar.querySelector('#mobileOverlay')) mobileSidebar.querySelector('#mobileOverlay').classList.add('hidden');
+      document.body.style.overflow = ''; // restore scroll
+    }
+
+    // toggle open/close
+    mobileSidebarBtn?.addEventListener('click', () => {
+      // open panel container
+      mobileSidebar.classList.toggle('open');
+      const isOpen = mobileSidebar.classList.contains('open');
+      if (isOpen) {
+        mobileSidebar.querySelector('.panel').classList.remove('hidden');
+        mobileSidebar.querySelector('#mobileOverlay').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        closeMobileSidebar();
+      }
+    });
+    // ensure left panel and overlay available for interactions
+    document.getElementById('mobileSidebar').addEventListener('click', (e) => {
+      if (e.target.id === 'mobileSidebar' || e.target.id === 'mobileOverlay') closeMobileSidebar();
+    });
+    mobileClose?.addEventListener('click', closeMobileSidebar);
+
+    // mobile menu links close the sidebar and navigate SPA-style
+    document.querySelectorAll('.mobile-menu-item').forEach(m => {
+      m.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeMobileSidebar();
+        navigateToSection(m.dataset.section);
+      });
+    });
+
+    /* ------------ Desktop menu items (SPA-like) ------------ */
+    document.querySelectorAll('.menu-item').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('bg-white','border-[#134dab]','text-[#134dab]','font-semibold'));
+        link.classList.add('bg-white','border-[#134dab]','text-[#134dab]','font-semibold');
+        navigateToSection(link.dataset.section);
+      });
+    });
+
+    function navigateToSection(section) {
+      const pageTitle = document.getElementById('pageTitle');
+      pageTitle.textContent = (section ? section.charAt(0).toUpperCase() + section.slice(1) : 'Overview');
+      // hide/show pre-defined sections (keeps sidebar and top nav)
+      const sectionsMap = {
+        overview: ['section-wallet','section-stats','events','section-activity','section-quicklinks'],
+        wallet: ['section-wallet','section-stats','events'],
+        results: ['section-stats'],
+        community: ['section-activity'],
+        payments: ['section-wallet','events'],
+        info: ['section-quicklinks'],
+        settings: ['section-quicklinks']
+      };
+      ['section-wallet','section-stats','events','section-activity','section-quicklinks'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.classList.add('hidden');
+      });
+      const toShow = sectionsMap[section] || sectionsMap['overview'];
+      toShow.forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('hidden'); });
+      // scroll top of main area to show header
+      document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    // start with overview visible
+    navigateToSection('overview');
+
+    /* ------------ Wallet hide/show toggle ------------ */
+    const toggleWalletBtn = document.getElementById('toggleWallet');
+    const walletAmount = document.getElementById('walletAmount');
+    const toggleIcon = document.getElementById('toggleIcon');
+    let walletHidden = false;
+    toggleWalletBtn?.addEventListener('click', () => {
+      walletHidden = !walletHidden;
+      if (walletHidden) {
+        walletAmount.textContent = '₦••••••';
+        toggleIcon.classList.remove('fa-eye'); toggleIcon.classList.add('fa-eye-slash');
+        toggleWalletBtn.setAttribute('aria-pressed','true');
+      } else {
+        walletAmount.textContent = '₦25,400';
+        toggleIcon.classList.remove('fa-eye-slash'); toggleIcon.classList.add('fa-eye');
+        toggleWalletBtn.setAttribute('aria-pressed','false');
+      }
+    });
+
+    /* ------------ Quick cards / actions placeholders ------------ */
+    document.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const action = btn.dataset.action;
+        handleAction(action);
+      });
+    });
+    document.querySelectorAll('.quick-card[data-href]').forEach(card => {
+      card.addEventListener('click', () => { window.open(card.dataset.href, '_blank'); });
+    });
+
+    function handleAction(action) {
+      if (!action) return;
+      const pageTitle = document.getElementById('pageTitle');
+      if (action === 'add-funds') {
+        pageTitle.textContent = 'Add Funds';
+        showPlaceholder(`<h3 class="font-semibold">Add Funds</h3><p class="text-sm text-gray-600">Placeholder form will go here.</p>`);
+      } else if (action === 'pay-fees') {
+        pageTitle.textContent = 'Pay Fees';
+        showPlaceholder(`<h3 class="font-semibold">Pay Fees</h3><p class="text-sm text-gray-600">Payment flow placeholder.</p>`);
+      } else if (action === 'history') {
+        pageTitle.textContent = 'History';
+        showPlaceholder(`<h3 class="font-semibold">Wallet History</h3><p class="text-sm text-gray-600">Transaction list placeholder.</p>`);
+      } else if (action === 'set-goals') {
+        pageTitle.textContent = 'Set Goals';
+        showPlaceholder(`<h3 class="font-semibold">Set Goals</h3><p class="text-sm text-gray-600">Goals placeholder.</p>`);
+      }
+    }
+    function showPlaceholder(html) {
+      const hideIds = ['section-wallet','section-stats','events','section-activity','section-quicklinks'];
+      hideIds.forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+      let ph = document.getElementById('placeholder');
+      if (!ph) { ph = document.createElement('div'); ph.id = 'placeholder'; document.getElementById('main').appendChild(ph); }
+      ph.innerHTML = `<div class="bg-white p-6 rounded-lg shadow-md mt-4">${html}</div>`;
+      document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ------------ Events add/edit/delete modal ------------ */
+    const eventModal = document.getElementById("eventModal");
+    const addEventBtn = document.getElementById("addEvent");
+    const cancelEventBtn = document.getElementById("cancelEvent");
+    const eventForm = document.getElementById("eventForm");
+    const eventList = document.getElementById("eventList");
+    const modalTitle = document.getElementById("modalTitle");
+    let editMode = false;
+    let eventBeingEdited = null;
+
+    addEventBtn?.addEventListener('click', () => {
+      modalTitle.textContent = 'Add New Event';
+      eventModal.classList.add('open');
+      eventModal.setAttribute('aria-hidden', 'false');
+    });
+    cancelEventBtn?.addEventListener('click', () => {
+      eventModal.classList.remove('open'); eventModal.setAttribute('aria-hidden', 'true'); eventForm.reset();
+    });
+    eventForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('eventName').value.trim();
+      const date = document.getElementById('eventDate').value;
+      const time = document.getElementById('eventTime').value;
+      if (!name || !date || !time) return;
+      if (editMode && eventBeingEdited) {
+        eventBeingEdited.querySelector('h4').textContent = name;
+        eventBeingEdited.querySelector('p').textContent = `${date} • ${time}`;
+      } else {
+        const newEvent = document.createElement('div');
+        newEvent.className = 'flex justify-between items-center py-3 border-t border-gray-200';
+        newEvent.innerHTML = `
+          <div>
+            <h4 class="font-semibold text-gray-700">${name}</h4>
+            <p class="text-sm text-gray-500">${date} • ${time}</p>
+          </div>
+          <div class="flex gap-3">
+            <button class="text-blue-500 hover:text-blue-800 editEvent" title="Edit this event"><i class="fa-solid fa-pen text-sm"></i></button>
+            <button class="text-red-500 hover:text-red-700 deleteEvent" title="Delete this event"><i class="fa-solid fa-trash text-sm"></i></button>
+          </div>`;
+        eventList.appendChild(newEvent);
+      }
+      eventModal.classList.remove('open');
+      eventForm.reset();
+      enableEventActions();
+    });
+
+    function enableEventActions() {
+      document.querySelectorAll('.deleteEvent').forEach(btn => {
+        btn.onclick = () => {
+          const row = btn.closest('div.py-3');
+          if (row) row.remove();
+        };
+      });
+      document.querySelectorAll('.editEvent').forEach(btn => {
+        btn.onclick = () => {
+          editMode = true;
+          eventBeingEdited = btn.closest('div.py-3');
+          const name = eventBeingEdited.querySelector('h4').textContent;
+          const [date, time] = eventBeingEdited.querySelector('p').textContent.split(' • ');
+          document.getElementById('eventName').value = name;
+          document.getElementById('eventDate').value = date;
+          document.getElementById('eventTime').value = time;
+          modalTitle.textContent = 'Edit Event';
+          eventModal.classList.add('open');
+        };
+      });
+    }
+    enableEventActions();
+
+    // Close modals on overlay click / escape
+    document.querySelectorAll('.modal-root .overlay-blur').forEach(ov => {
+      ov.addEventListener('click', () => {
+        ov.closest('.modal-root')?.classList.remove('open');
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-root.open').forEach(m => m.classList.remove('open'));
+      }
+    });
+
+    /* ------------ Logout modal + actions (desktop & mobile) ------------ */
+    const logoutLinkDesktop = document.getElementById('logoutLinkDesktop');
+    const logoutLinkMobile = document.getElementById('logoutLinkMobile');
+    const logoutModal = document.getElementById('logoutModal');
+    const cancelLogout = document.getElementById('cancelLogout');
+    const confirmLogout = document.getElementById('confirmLogout');
+
+    function openLogoutModal() {
+      logoutModal.classList.add('open');
+      logoutModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeLogoutModal() {
+      logoutModal.classList.remove('open');
+      logoutModal.setAttribute('aria-hidden', 'true');
+    }
+
+    logoutLinkDesktop?.addEventListener('click', (e) => { e.preventDefault(); openLogoutModal(); });
+    logoutLinkMobile?.addEventListener('click', (e) => { e.preventDefault(); closeMobileSidebar(); openLogoutModal(); });
+    cancelLogout?.addEventListener('click', closeLogoutModal);
+    confirmLogout?.addEventListener('click', () => {
+      closeLogoutModal();
+      // redirect to login page after small delay (simulate sign-out)
+      setTimeout(() => window.location.href = 'login.html', 350);
+    });
+    // click outside to close
+    document.getElementById('logoutModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('logoutModal')) closeLogoutModal();
+    });
+
+    /* ------------ Misc: prevent body scroll while mobile sidebar open and keep it fixed until close / select ------------ */
+    // (Handled above by setting body.style.overflow when opening/closing)
+
+    /* ------------ Accessibility: mark initial active link ------------ */
+    document.querySelectorAll('.menu-item')[0]?.classList.add('bg-white','border-[#134dab]','text-[#134dab]','font-semibold');
+
+  </script>
+</body>
+</html>
